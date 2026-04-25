@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ved Compass — Interactive Wireframe</title>
+<meta name="description" content="Ved Compass: AI-powered weekly study planner for JEE/NEET aspirants. Interactive wireframe with 6 screens.">
+<meta property="og:title" content="Ved Compass — Interactive Wireframe">
+<meta property="og:description" content="AI-powered weekly study planner wireframe for Vedantu. 6 interactive screens showing the complete user journey.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FF693D">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF693D;
+    --orange-light: #FFF3EF;
+    --orange-mid: #FFE8E0;
+    --orange-dark: #E5532A;
+    --bg: #FFFFFF;
+    --bg-grey: #F7F8FA;
+    --text: #1A1D26;
+    --text-sec: #6B7280;
+    --text-ter: #9CA3AF;
+    --border: #F0F1F3;
+    --physics: #5B5FEF;
+    --physics-light: #EEEFFE;
+    --chemistry: #FF693D;
+    --chemistry-light: #FFF3EF;
+    --biology: #10B981;
+    --biology-light: #ECFDF5;
+    --danger: #EF4444;
+    --danger-light: #FEF2F2;
+    --success: #10B981;
+    --success-light: #ECFDF5;
+    --warning: #F59E0B;
+    --warning-light: #FFFBEB;
+    --shadow: 0 2px 12px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-grey);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Layout ── */
+  .page-header {
+    text-align: center;
+    padding: 40px 16px 24px;
+  }
+  .page-header .logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .page-header h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.8px;
+  }
+  .page-header h1 span { color: var(--orange); }
+  .page-header p {
+    font-size: 13px;
+    color: var(--text-sec);
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  /* ── Nav Pills ── */
+  .nav-pills {
+    display: flex;
+    gap: 8px;
+    padding: 0 16px 20px;
+    overflow-x: auto;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .nav-pill {
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-sec);
+    white-space: nowrap;
+    transition: all 0.2s;
+    box-shadow: var(--shadow);
+  }
+  .nav-pill.active {
+    background: var(--orange);
+    color: #fff;
+    border-color: var(--orange);
+    box-shadow: 0 2px 8px rgba(255,105,61,0.4);
+  }
+
+  /* ── Context bar ── */
+  .context-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .context-bar .inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: var(--orange-light);
+  }
+  .context-bar .label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--orange);
+  }
+  .context-bar .desc {
+    font-size: 11px;
+    color: var(--text-sec);
+  }
+
+  /* ── Phone Frame ── */
+  .phone-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 0 16px 60px;
+  }
+  .phone-frame {
+    position: relative;
+    width: 375px;
+    height: 740px;
+    flex-shrink: 0;
+  }
+  .phone-frame .shell {
+    position: absolute;
+    inset: 0;
+    border-radius: 40px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.04);
+    overflow: hidden;
+  }
+  .phone-frame .notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 130px;
+    height: 28px;
+    background: var(--text);
+    border-radius: 0 0 18px 18px;
+    z-index: 20;
+  }
+  .phone-frame .viewport {
+    position: relative;
+    z-index: 10;
+    height: 100%;
+    overflow-y: auto;
+    border-radius: 40px;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .phone-frame .viewport::-webkit-scrollbar { display: none; }
+
+  /* ── Status Bar ── */
+  .status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 20px 8px;
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 15;
+  }
+  .status-bar .time {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* ── Shared UI ── */
+  .card {
+    background: var(--bg);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .ved-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--orange), #FF8A65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(255,105,61,0.3);
+  }
+  .ved-avatar span {
+    color: #fff;
+    font-weight: 800;
+  }
+  .btn-primary {
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 24px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.1s, box-shadow 0.2s;
+  }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-secondary {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .back-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    padding: 4px 0;
+    margin-bottom: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .progress-bar {
+    width: 100%;
+    height: 6px;
+    border-radius: 100px;
+    background: #E5E7EB;
+    overflow: hidden;
+  }
+  .progress-bar .fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 0.5s ease;
+  }
+  .weakness-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .weakness-chip .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* ── Screen Sections ── */
+  .screen { display: none; min-height: 740px; }
+  .screen.active { display: block; }
+
+  .screen-header {
+    background: var(--bg);
+    border-radius: 0 0 24px 24px;
+    box-shadow: var(--shadow);
+    position: relative;
+    z-index: 5;
+  }
+  .screen-body {
+    padding: 16px 20px 24px;
+  }
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  /* ── Subject pill ── */
+  .subject-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+  .subject-pill .icon-box {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .subject-pill .info { flex: 1; min-width: 0; }
+  .subject-pill .info .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .subject-pill .info .name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .subject-pill .info .pct {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .subject-pill .info .sub-text {
+    font-size: 10px;
+    color: var(--text-sec);
+    margin-top: 3px;
+  }
+
+  /* ── Timeline ── */
+  .timeline-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .timeline-track {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 20px;
+    padding-top: 14px;
+    position: relative;
+  }
+  .timeline-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  .timeline-line {
+    flex: 1;
+    width: 2px;
+    margin-top: 4px;
+    background: var(--border);
+  }
+  .timeline-card {
+    flex: 1;
+    min-width: 0;
+  }
+  .timeline-card .card { padding: 12px; }
+
+  .session-time {
+    font-size: 10px;
+    color: var(--text-ter);
+    font-weight: 600;
+  }
+  .session-subject {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .session-subject .emoji { font-size: 15px; }
+  .session-subject .name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .session-chapter {
+    font-size: 12px;
+    color: var(--text-sec);
+    margin-top: 2px;
+  }
+  .session-detail {
+    font-size: 10px;
+    color: var(--text-ter);
+    margin-top: 1px;
+  }
+  .session-tags {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .session-tag {
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-size: 9px;
+    font-weight: 600;
+  }
+  .check-btn {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: var(--bg-grey);
+    color: var(--text-ter);
+    flex-shrink: 0;
+    font-family: inherit;
+  }
+  .check-btn.done {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+
+  /* ── Recalibration shifts ── */
+  .shift-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .shift-col {
+    flex: 1;
+  }
+  .shift-label {
+    font-size: 10px;
+    color: var(--text-ter);
+    font-weight: 600;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .shift-value {
+    font-size: 16px;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+  .shift-arrow {
+    font-size: 18px;
+    color: var(--text-ter);
+    flex-shrink: 0;
+  }
+  .ved-reason {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--orange-light);
+    margin-top: 12px;
+  }
+  .ved-reason p {
+    font-size: 11px;
+    color: var(--text-sec);
+    line-height: 1.5;
+  }
+
+  /* ── Priority list ── */
+  .priority-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .priority-item:last-child { border-bottom: none; }
+  .priority-item .left .ch-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .priority-item .left .ch-sub {
+    font-size: 10px;
+    color: var(--text-ter);
+  }
+  .priority-item .right { text-align: right; }
+  .priority-item .right .tag { font-size: 10px; }
+  .priority-item .right .hrs {
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* ── Mock chart ── */
+  .mock-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    height: 80px;
+  }
+  .mock-bar-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .mock-stacked {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    height: 55px;
+  }
+  .mock-seg {
+    width: 100%;
+    border-radius: 3px;
+    min-height: 4px;
+  }
+  .mock-total {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .mock-label {
+    font-size: 9px;
+    color: var(--text-ter);
+  }
+  .legend {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 12px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    color: var(--text-sec);
+  }
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 2px;
+  }
+
+  /* ── Observation cards ── */
+  .obs-card {
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 10px;
+    border: none;
+  }
+  .obs-card .icon { font-size: 15px; flex-shrink: 0; }
+  .obs-card p {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  /* ── Adherence stats ── */
+  .adherence-row {
+    display: flex;
+    gap: 12px;
+  }
+  .adherence-item {
+    flex: 1;
+    text-align: center;
+  }
+  .adherence-item .value {
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .adherence-item .bar {
+    height: 4px;
+    border-radius: 100px;
+    background: #F0F1F3;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .adherence-item .bar .fill {
+    height: 100%;
+    border-radius: 100px;
+  }
+  .adherence-item .label-text {
+    font-size: 10px;
+    color: var(--text-sec);
+    margin-top: 4px;
+  }
+
+  /* ── Parent grid ── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat-card { padding: 14px; }
+  .stat-card .icon { font-size: 18px; }
+  .stat-card .value {
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+  .stat-card .label-text {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .stat-card .sub-text {
+    font-size: 10px;
+    color: var(--text-ter);
+  }
+
+  /* ── WhatsApp card ── */
+  .wa-header {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #E7F9EE;
+    border-bottom: 1px solid var(--border);
+  }
+  .wa-header .title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #25D366;
+  }
+  .wa-header .time {
+    font-size: 10px;
+    color: var(--text-ter);
+    margin-left: auto;
+  }
+  .wa-body {
+    padding: 14px;
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .wa-body strong { font-weight: 700; }
+
+  /* ── Today mini-cards ── */
+  .today-mini {
+    display: flex;
+    gap: 8px;
+  }
+  .today-slot {
+    flex: 1;
+    padding: 10px;
+    border-radius: 12px;
+    border-left: 3px solid;
+  }
+  .today-slot .time {
+    font-size: 9px;
+    color: var(--text-ter);
+    font-weight: 600;
+  }
+  .today-slot .sub {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 2px;
+  }
+  .today-slot .ch {
+    font-size: 10px;
+    color: var(--text-sec);
+  }
+
+  /* ── Week bar chart (orange card) ── */
+  .week-bars {
+    display: flex;
+    gap: 6px;
+    height: 40px;
+    align-items: flex-end;
+  }
+  .week-bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+  }
+  .week-bar {
+    width: 100%;
+    border-radius: 4px;
+  }
+  .week-bar-label {
+    font-size: 9px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 600;
+  }
+
+  /* ── Action buttons row ── */
+  .action-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .action-row .btn-primary { flex: 1; }
+
+  /* ── Delivery settings ── */
+  .delivery-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+  }
+  .delivery-row .text {
+    font-size: 12px;
+    color: var(--text);
+  }
+  .delivery-row .status {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--success);
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .screen.active {
+    animation: fadeIn 0.3s ease;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Page Header ── -->
+<div class="page-header">
+  <div class="logo-row">
+    <div class="ved-avatar" style="width:36px;height:36px;">
+      <span style="font-size:18px;">V</span>
+    </div>
+    <h1>Ved <span>Compass</span></h1>
+  </div>
+  <p>Interactive wireframe — 6 screens, Vedantu brand language</p>
+</div>
+
+<!-- ── Nav Pills ── -->
+<div class="nav-pills" id="navPills">
+  <button class="nav-pill active" data-screen="onboarding">Onboarding</button>
+  <button class="nav-pill" data-screen="dashboard">Weekly Plan</button>
+  <button class="nav-pill" data-screen="daily">Daily Schedule</button>
+  <button class="nav-pill" data-screen="recalibration">Recalibration</button>
+  <button class="nav-pill" data-screen="insights">AI Insights</button>
+  <button class="nav-pill" data-screen="parent">Parent View</button>
+</div>
+
+<!-- ── Context Bar ── -->
+<div class="context-bar">
+  <div class="inner">
+    <span class="label" id="ctxLabel">Onboarding</span>
+    <span class="desc" id="ctxDesc">Diagnostic setup — exam, confidence, mock scores</span>
+  </div>
+</div>
+
+<!-- ── Phone ── -->
+<div class="phone-wrapper">
+  <div class="phone-frame">
+    <div class="shell"></div>
+    <div class="notch"></div>
+    <div class="viewport" id="viewport">
+
+<!-- ════════════════ SCREEN 1: ONBOARDING ════════════════ -->
+<div class="screen active" id="screen-onboarding" style="background:var(--bg);min-height:740px;">
+  <div class="status-bar">
+    <span class="time">9:41</span>
+    <svg width="44" height="11" viewBox="0 0 44 11"><rect x="0" y="4" width="3" height="7" rx="1" fill="#1A1D26"/><rect x="5" y="2" width="3" height="9" rx="1" fill="#1A1D26"/><rect x="10" y="0" width="3" height="11" rx="1" fill="#1A1D26"/><rect x="20" y="0.5" width="19" height="10" rx="2" fill="none" stroke="#1A1D26"/><rect x="22" y="2" width="14" height="7" rx="1" fill="#1A1D26"/><rect x="40" y="3" width="2" height="5" rx="1" fill="#9CA3AF"/></svg>
+  </div>
+  <div style="padding:8px 20px 24px;">
+    <!-- Brand -->
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;">
+      <div class="ved-avatar" style="width:34px;height:34px;"><span style="font-size:16px;">V</span></div>
+      <div>
+        <div style="font-size:17px;font-weight:700;color:var(--orange);letter-spacing:-0.3px;">Ved Compass</div>
+        <div style="font-size:10px;color:var(--text-sec);">by Vedantu</div>
+      </div>
+    </div>
+    <h2 style="font-size:24px;font-weight:800;color:var(--text);line-height:1.25;letter-spacing:-0.5px;">
+      Let's find your <span style="color:var(--orange);">focus areas</span>
+    </h2>
+    <p style="font-size:13px;color:var(--text-sec);margin-top:6px;line-height:1.6;">
+      Quick 3-step setup. Ved will build your personalized weekly study plan.
+    </p>
+    <!-- Steps -->
+    <div style="display:flex;align-items:center;gap:8px;margin:20px 0;">
+      <div style="width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;">1</div>
+      <div style="width:20px;height:2px;background:var(--border);border-radius:2px;"></div>
+      <div style="width:28px;height:28px;border-radius:50%;background:var(--bg-grey);color:var(--text-ter);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;">2</div>
+      <div style="width:20px;height:2px;background:var(--border);border-radius:2px;"></div>
+      <div style="width:28px;height:28px;border-radius:50%;background:var(--bg-grey);color:var(--text-ter);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;">3</div>
+      <span style="font-size:11px;color:var(--text-sec);margin-left:4px;">Takes ~2 min</span>
+    </div>
+    <!-- Exam -->
+    <div class="card" style="padding:16px;margin-bottom:14px;">
+      <label style="font-size:11px;font-weight:700;color:var(--text-sec);text-transform:uppercase;letter-spacing:0.8px;">Target Exam</label>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <div style="flex:1;padding:12px 0;border-radius:12px;text-align:center;font-size:13px;font-weight:600;background:var(--orange);color:#fff;cursor:pointer;">NEET 2027</div>
+        <div style="flex:1;padding:12px 0;border-radius:12px;text-align:center;font-size:13px;font-weight:600;background:var(--bg-grey);color:var(--text-sec);border:1px solid var(--border);cursor:pointer;">JEE 2027</div>
+      </div>
+    </div>
+    <!-- Confidence -->
+    <div class="card" style="padding:16px;margin-bottom:14px;">
+      <label style="font-size:11px;font-weight:700;color:var(--text-sec);text-transform:uppercase;letter-spacing:0.8px;">How confident do you feel?</label>
+      <div style="margin-top:12px;">
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-size:13px;font-weight:600;color:var(--text);">⚡ Physics</span>
+            <span style="font-size:12px;font-weight:700;color:var(--physics);">30%</span>
+          </div>
+          <div style="position:relative;height:8px;background:#F0F1F3;border-radius:100px;">
+            <div style="width:30%;height:100%;background:var(--physics);border-radius:100px;"></div>
+            <div style="position:absolute;top:50%;transform:translateY(-50%);left:calc(30% - 8px);width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--physics);box-shadow:0 1px 4px rgba(91,95,239,0.3);"></div>
+          </div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-size:13px;font-weight:600;color:var(--text);">🧪 Chemistry</span>
+            <span style="font-size:12px;font-weight:700;color:var(--chemistry);">55%</span>
+          </div>
+          <div style="position:relative;height:8px;background:#F0F1F3;border-radius:100px;">
+            <div style="width:55%;height:100%;background:var(--chemistry);border-radius:100px;"></div>
+            <div style="position:absolute;top:50%;transform:translateY(-50%);left:calc(55% - 8px);width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--chemistry);box-shadow:0 1px 4px rgba(255,105,61,0.3);"></div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-size:13px;font-weight:600;color:var(--text);">🧬 Biology</span>
+            <span style="font-size:12px;font-weight:700;color:var(--biology);">82%</span>
+          </div>
+          <div style="position:relative;height:8px;background:#F0F1F3;border-radius:100px;">
+            <div style="width:82%;height:100%;background:var(--biology);border-radius:100px;"></div>
+            <div style="position:absolute;top:50%;transform:translateY(-50%);left:calc(82% - 8px);width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--biology);box-shadow:0 1px 4px rgba(16,185,129,0.3);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Mock Score -->
+    <div class="card" style="padding:16px;margin-bottom:20px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+        <span style="font-size:14px;">📊</span>
+        <label style="font-size:13px;font-weight:600;color:var(--text);">Last Mock Score</label>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <div style="flex:1;text-align:center;padding:10px 0;border-radius:12px;background:var(--physics-light);">
+          <div style="font-size:10px;color:var(--text-sec);font-weight:600;">Phy</div>
+          <div style="font-size:16px;font-weight:800;color:var(--physics);">60/180</div>
+        </div>
+        <div style="flex:1;text-align:center;padding:10px 0;border-radius:12px;background:var(--chemistry-light);">
+          <div style="font-size:10px;color:var(--text-sec);font-weight:600;">Chem</div>
+          <div style="font-size:16px;font-weight:800;color:var(--chemistry);">110/180</div>
+        </div>
+        <div style="flex:1;text-align:center;padding:10px 0;border-radius:12px;background:var(--biology-light);">
+          <div style="font-size:10px;color:var(--text-sec);font-weight:600;">Bio</div>
+          <div style="font-size:16px;font-weight:800;color:var(--biology);">310/360</div>
+        </div>
+      </div>
+    </div>
+    <!-- CTA -->
+    <button class="btn-primary" onclick="goTo('dashboard')" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;">
+      <div class="ved-avatar" style="width:22px;height:22px;box-shadow:none;"><span style="font-size:11px;">V</span></div>
+      Generate My Plan
+    </button>
+    <p style="text-align:center;margin-top:12px;font-size:11px;color:var(--text-ter);">Ved analyzes your data to build a personalized weekly plan</p>
+  </div>
+</div>
+
+<!-- ════════════════ SCREEN 2: WEEKLY DASHBOARD ════════════════ -->
+<div class="screen" id="screen-dashboard" style="background:var(--bg-grey);min-height:740px;">
+  <div class="screen-header">
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <svg width="44" height="11" viewBox="0 0 44 11"><rect x="0" y="4" width="3" height="7" rx="1" fill="#1A1D26"/><rect x="5" y="2" width="3" height="9" rx="1" fill="#1A1D26"/><rect x="10" y="0" width="3" height="11" rx="1" fill="#1A1D26"/><rect x="20" y="0.5" width="19" height="10" rx="2" fill="none" stroke="#1A1D26"/><rect x="22" y="2" width="14" height="7" rx="1" fill="#1A1D26"/><rect x="40" y="3" width="2" height="5" rx="1" fill="#9CA3AF"/></svg>
+    </div>
+    <div style="padding:0 20px 16px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <div>
+          <p style="font-size:12px;color:var(--text-sec);">Good morning,</p>
+          <h2 style="font-size:22px;font-weight:800;color:var(--text);">Riya 👋</h2>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button onclick="goTo('parent')" style="width:36px;height:36px;border-radius:12px;background:var(--bg-grey);border:1px solid var(--border);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;">👨‍👩‍👧</button>
+          <button onclick="goTo('insights')" style="width:36px;height:36px;border-radius:12px;background:var(--bg-grey);border:1px solid var(--border);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;">📊</button>
+        </div>
+      </div>
+      <!-- Week card -->
+      <div style="border-radius:16px;overflow:hidden;background:linear-gradient(135deg, var(--orange), #FF8A65);padding:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+          <span style="font-size:11px;font-weight:600;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:0.8px;">Your Week</span>
+          <span style="font-size:11px;color:rgba(255,255,255,0.7);">Nov 3–9</span>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:8px;margin-bottom:12px;">
+          <span style="font-size:36px;font-weight:800;color:#fff;line-height:1;">42</span>
+          <span style="font-size:14px;color:rgba(255,255,255,0.8);margin-bottom:5px;">hrs planned</span>
+        </div>
+        <div class="week-bars">
+          <div class="week-bar-col"><div class="week-bar" style="height:22px;background:rgba(255,255,255,0.35);"></div><span class="week-bar-label">M</span></div>
+          <div class="week-bar-col"><div class="week-bar" style="height:28px;background:rgba(255,255,255,0.35);"></div><span class="week-bar-label">T</span></div>
+          <div class="week-bar-col"><div class="week-bar" style="height:32px;background:#fff;"></div><span class="week-bar-label">W</span></div>
+          <div class="week-bar-col"><div class="week-bar" style="height:20px;background:rgba(255,255,255,0.35);"></div><span class="week-bar-label">T</span></div>
+          <div class="week-bar-col"><div class="week-bar" style="height:26px;background:rgba(255,255,255,0.35);"></div><span class="week-bar-label">F</span></div>
+          <div class="week-bar-col"><div class="week-bar" style="height:36px;background:rgba(255,255,255,0.35);"></div><span class="week-bar-label">S</span></div>
+          <div class="week-bar-col"><div class="week-bar" style="height:18px;background:rgba(255,255,255,0.35);"></div><span class="week-bar-label">S</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen-body">
+    <!-- Ved Insight -->
+    <div class="card" style="padding:14px;margin-bottom:14px;">
+      <div style="display:flex;align-items:flex-start;gap:12px;">
+        <div class="ved-avatar" style="width:32px;height:32px;"><span style="font-size:15px;">V</span></div>
+        <div style="flex:1;min-width:0;">
+          <p style="font-size:12px;font-weight:700;color:var(--orange);margin-bottom:2px;">Ved's Insight</p>
+          <p style="font-size:12px;color:var(--text-sec);line-height:1.55;">Physics score dropped <strong style="color:var(--danger);">12%</strong> in your last mock. I've added <strong style="color:var(--orange);">4 extra hours</strong> this week for Rotational Mechanics &amp; Optics.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Subject Split -->
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <span class="section-title" style="margin-bottom:0;">Subject Split</span>
+        <button onclick="goTo('recalibration')" style="font-size:11px;color:var(--orange);font-weight:600;background:none;border:none;cursor:pointer;font-family:inherit;">See changes →</button>
+      </div>
+      <div class="card" style="padding:12px;">
+        <div class="subject-pill" style="background:var(--physics-light);">
+          <div class="icon-box" style="background:rgba(91,95,239,0.12);">⚡</div>
+          <div class="info">
+            <div class="row"><span class="name">Physics</span><span class="pct" style="color:var(--physics);">40%</span></div>
+            <div class="progress-bar"><div class="fill" style="width:40%;background:var(--physics);"></div></div>
+            <div class="sub-text">16.8h this week</div>
+          </div>
+        </div>
+        <div class="subject-pill" style="background:var(--chemistry-light);">
+          <div class="icon-box" style="background:rgba(255,105,61,0.12);">🧪</div>
+          <div class="info">
+            <div class="row"><span class="name">Chemistry</span><span class="pct" style="color:var(--chemistry);">30%</span></div>
+            <div class="progress-bar"><div class="fill" style="width:30%;background:var(--chemistry);"></div></div>
+            <div class="sub-text">12.6h this week</div>
+          </div>
+        </div>
+        <div class="subject-pill" style="background:var(--biology-light);">
+          <div class="icon-box" style="background:rgba(16,185,129,0.12);">🧬</div>
+          <div class="info">
+            <div class="row"><span class="name">Biology</span><span class="pct" style="color:var(--biology);">30%</span></div>
+            <div class="progress-bar"><div class="fill" style="width:30%;background:var(--biology);"></div></div>
+            <div class="sub-text">12.6h this week</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Weakness Map -->
+    <div style="margin-bottom:16px;">
+      <span class="section-title">Weakness Map</span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <span class="weakness-chip" style="background:var(--danger-light);color:var(--danger);"><span class="dot" style="background:var(--danger);"></span>Rotational Mechanics</span>
+        <span class="weakness-chip" style="background:var(--danger-light);color:var(--danger);"><span class="dot" style="background:var(--danger);"></span>Optics</span>
+        <span class="weakness-chip" style="background:var(--warning-light);color:var(--warning);"><span class="dot" style="background:var(--warning);"></span>Chemical Bonding</span>
+        <span class="weakness-chip" style="background:var(--warning-light);color:var(--warning);"><span class="dot" style="background:var(--warning);"></span>Organic Chemistry</span>
+        <span class="weakness-chip" style="background:var(--success-light);color:var(--success);"><span class="dot" style="background:var(--success);"></span>Human Physiology</span>
+      </div>
+    </div>
+    <!-- Today's Plan -->
+    <div class="card" style="padding:14px;cursor:pointer;margin-bottom:14px;" onclick="goTo('daily')">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <span style="font-size:14px;font-weight:700;color:var(--text);">📅 Today's Plan</span>
+        <span style="font-size:12px;color:var(--orange);font-weight:600;">5.5 hrs →</span>
+      </div>
+      <div class="today-mini">
+        <div class="today-slot" style="background:rgba(91,95,239,0.04);border-left-color:var(--physics);">
+          <div class="time">7–9 AM</div><div class="sub">Physics</div><div class="ch">Rotational Mech.</div>
+        </div>
+        <div class="today-slot" style="background:rgba(255,105,61,0.04);border-left-color:var(--chemistry);">
+          <div class="time">11–12:30</div><div class="sub">Chemistry</div><div class="ch">Chem. Bonding</div>
+        </div>
+        <div class="today-slot" style="background:rgba(16,185,129,0.04);border-left-color:var(--biology);">
+          <div class="time">4–5:30</div><div class="sub">Biology</div><div class="ch">Human Physio.</div>
+        </div>
+      </div>
+    </div>
+    <!-- Streak -->
+    <div class="card" style="padding:14px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="font-size:28px;">🔥</span>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;font-weight:800;color:var(--orange);">12</span>
+            <span style="font-size:13px;color:var(--text-sec);">day streak</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-ter);">Plan adherence: 78% this week</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SCREEN 3: DAILY SCHEDULE ════════════════ -->
+<div class="screen" id="screen-daily" style="background:var(--bg-grey);min-height:740px;">
+  <div class="screen-header">
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <svg width="44" height="11" viewBox="0 0 44 11"><rect x="0" y="4" width="3" height="7" rx="1" fill="#1A1D26"/><rect x="5" y="2" width="3" height="9" rx="1" fill="#1A1D26"/><rect x="10" y="0" width="3" height="11" rx="1" fill="#1A1D26"/><rect x="20" y="0.5" width="19" height="10" rx="2" fill="none" stroke="#1A1D26"/><rect x="22" y="2" width="14" height="7" rx="1" fill="#1A1D26"/><rect x="40" y="3" width="2" height="5" rx="1" fill="#9CA3AF"/></svg>
+    </div>
+    <div style="padding:0 20px 16px;">
+      <button class="back-btn" onclick="goTo('dashboard')">← Back to Week</button>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <h2 style="font-size:20px;font-weight:800;color:var(--text);">Today's Schedule</h2>
+          <span style="font-size:12px;color:var(--text-sec);">Wed, Nov 5 · 5.5 hrs · 3 sessions</span>
+        </div>
+        <div id="doneCounter" style="padding:4px 10px;border-radius:100px;background:var(--success-light);font-size:11px;font-weight:700;color:var(--success);">0/3 done</div>
+      </div>
+    </div>
+  </div>
+  <div class="screen-body" id="dailyTimeline"></div>
+</div>
+
+<!-- ════════════════ SCREEN 4: RECALIBRATION ════════════════ -->
+<div class="screen" id="screen-recalibration" style="background:var(--bg-grey);min-height:740px;">
+  <div class="screen-header">
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <svg width="44" height="11" viewBox="0 0 44 11"><rect x="0" y="4" width="3" height="7" rx="1" fill="#1A1D26"/><rect x="5" y="2" width="3" height="9" rx="1" fill="#1A1D26"/><rect x="10" y="0" width="3" height="11" rx="1" fill="#1A1D26"/><rect x="20" y="0.5" width="19" height="10" rx="2" fill="none" stroke="#1A1D26"/><rect x="22" y="2" width="14" height="7" rx="1" fill="#1A1D26"/><rect x="40" y="3" width="2" height="5" rx="1" fill="#9CA3AF"/></svg>
+    </div>
+    <div style="padding:0 20px 16px;">
+      <button class="back-btn" onclick="goTo('dashboard')">← Back</button>
+      <div style="border-radius:16px;overflow:hidden;background:linear-gradient(135deg, var(--orange), #FF8A65);padding:16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <span style="font-size:18px;">⚡</span>
+          <span style="font-size:15px;font-weight:700;color:#fff;">Plan Updated After Mock #4</span>
+        </div>
+        <p style="font-size:12px;color:rgba(255,255,255,0.85);">Your scores shifted. Here's what Ved changed and why.</p>
+      </div>
+    </div>
+  </div>
+  <div class="screen-body" id="recalBody"></div>
+</div>
+
+<!-- ════════════════ SCREEN 5: AI INSIGHTS ════════════════ -->
+<div class="screen" id="screen-insights" style="background:var(--bg-grey);min-height:740px;">
+  <div class="screen-header">
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <svg width="44" height="11" viewBox="0 0 44 11"><rect x="0" y="4" width="3" height="7" rx="1" fill="#1A1D26"/><rect x="5" y="2" width="3" height="9" rx="1" fill="#1A1D26"/><rect x="10" y="0" width="3" height="11" rx="1" fill="#1A1D26"/><rect x="20" y="0.5" width="19" height="10" rx="2" fill="none" stroke="#1A1D26"/><rect x="22" y="2" width="14" height="7" rx="1" fill="#1A1D26"/><rect x="40" y="3" width="2" height="5" rx="1" fill="#9CA3AF"/></svg>
+    </div>
+    <div style="padding:0 20px 16px;">
+      <button class="back-btn" onclick="goTo('dashboard')">← Back</button>
+      <h2 style="font-size:20px;font-weight:800;color:var(--text);">Performance Insights</h2>
+      <span style="font-size:12px;color:var(--text-sec);">Your 4-week Ved analysis</span>
+    </div>
+  </div>
+  <div class="screen-body" id="insightsBody"></div>
+</div>
+
+<!-- ════════════════ SCREEN 6: PARENT VIEW ════════════════ -->
+<div class="screen" id="screen-parent" style="background:var(--bg-grey);min-height:740px;">
+  <div class="screen-header">
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <svg width="44" height="11" viewBox="0 0 44 11"><rect x="0" y="4" width="3" height="7" rx="1" fill="#1A1D26"/><rect x="5" y="2" width="3" height="9" rx="1" fill="#1A1D26"/><rect x="10" y="0" width="3" height="11" rx="1" fill="#1A1D26"/><rect x="20" y="0.5" width="19" height="10" rx="2" fill="none" stroke="#1A1D26"/><rect x="22" y="2" width="14" height="7" rx="1" fill="#1A1D26"/><rect x="40" y="3" width="2" height="5" rx="1" fill="#9CA3AF"/></svg>
+    </div>
+    <div style="padding:0 20px 16px;">
+      <button class="back-btn" onclick="goTo('dashboard')">← Back</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:22px;">👨‍👩‍👧</span>
+        <div>
+          <h2 style="font-size:20px;font-weight:800;color:var(--text);">Parent Dashboard</h2>
+          <span style="font-size:12px;color:var(--text-sec);">Riya's weekly summary</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen-body" id="parentBody"></div>
+</div>
+
+    </div><!-- /viewport -->
+  </div><!-- /phone-frame -->
+</div>
+
+<script>
+// ── Navigation ──
+const ctxMap = {
+  onboarding: { label: 'Onboarding', desc: 'Diagnostic setup — exam, confidence, mock scores' },
+  dashboard: { label: 'Weekly Plan', desc: '40-30-30 split with Ved\'s transparent reasoning' },
+  daily: { label: 'Daily Schedule', desc: 'Time-blocked sessions linked to LearnList' },
+  recalibration: { label: 'Recalibration', desc: 'Post-mock update with before/after comparison' },
+  insights: { label: 'AI Insights', desc: 'Trends, observations, adherence metrics' },
+  parent: { label: 'Parent View', desc: 'WhatsApp digest, stats, teacher alerts' },
+};
+
+function goTo(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + screen).classList.add('active');
+  document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+  document.querySelector(`.nav-pill[data-screen="${screen}"]`).classList.add('active');
+  document.getElementById('ctxLabel').textContent = ctxMap[screen].label;
+  document.getElementById('ctxDesc').textContent = ctxMap[screen].desc;
+  document.getElementById('viewport').scrollTop = 0;
+}
+
+document.querySelectorAll('.nav-pill').forEach(pill => {
+  pill.addEventListener('click', () => goTo(pill.dataset.screen));
+});
+
+// ── Daily Timeline (Dynamic) ──
+const sessions = [
+  { id: 1, time: '7:00–9:00 AM', sub: 'Physics', ch: 'Rotational Mechanics', type: 'Video + DPP', color: 'var(--physics)', emoji: '⚡', detail: 'Ch.7 · Torque & angular momentum', diff: 'hard' },
+  { id: 2, time: '9:00–9:15 AM', sub: 'Break', ch: 'Stretch + water', type: '', color: 'var(--text-ter)', emoji: '☕', detail: '', diff: null },
+  { id: 3, time: '11:00 AM–12:30 PM', sub: 'Chemistry', ch: 'Chemical Bonding', type: 'Notes + Practice', color: 'var(--chemistry)', emoji: '🧪', detail: 'Ch.4 · Hybridization & VSEPR', diff: 'medium' },
+  { id: 4, time: '12:30–1:30 PM', sub: 'Lunch Break', ch: '', type: '', color: 'var(--text-ter)', emoji: '🍽️', detail: '', diff: null },
+  { id: 5, time: '4:00–5:30 PM', sub: 'Biology', ch: 'Human Physiology', type: 'Video + Quiz', color: 'var(--biology)', emoji: '🧬', detail: 'Ch.14 · Digestive & respiratory', diff: 'easy' },
+  { id: 6, time: '8:00–9:00 PM', sub: 'Revision', ch: 'Day Recap Flashcards', type: 'Spaced Repetition', color: 'var(--physics)', emoji: '🔄', detail: "Today's key concepts", diff: null },
+];
+const doneSet = new Set();
+const total = sessions.filter(s => s.diff).length;
+
+function renderDaily() {
+  const el = document.getElementById('dailyTimeline');
+  let html = '';
+  sessions.forEach((s, i) => {
+    const isBreak = !s.diff;
+    const isDone = doneSet.has(s.id);
+    const diffMap = { hard: { bg: 'var(--danger-light)', color: 'var(--danger)' }, medium: { bg: 'var(--warning-light)', color: 'var(--warning)' }, easy: { bg: 'var(--success-light)', color: 'var(--success)' } };
+    html += `<div class="timeline-item">
+      <div class="timeline-track">
+        <div class="timeline-dot" style="background:${isDone ? 'var(--success)' : isBreak ? 'var(--border)' : s.color};border:2px solid ${isDone ? 'var(--success)' : isBreak ? 'var(--border)' : s.color};"></div>
+        ${i < sessions.length - 1 ? '<div class="timeline-line"></div>' : ''}
+      </div>
+      <div class="timeline-card">
+        <div class="card" style="padding:12px;opacity:${isDone ? 0.5 : 1};border-color:${isDone ? 'rgba(16,185,129,0.3)' : isBreak ? 'var(--border)' : s.color.replace('var(--','').replace(')','') === 'text-ter' ? 'var(--border)' : 'var(--border)'};">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+            <div style="flex:1;min-width:0;">
+              <div class="session-time">${s.time}</div>
+              <div class="session-subject">
+                <span class="emoji">${s.emoji}</span>
+                <span class="name" style="${isDone ? 'text-decoration:line-through;' : ''}">${s.sub}</span>
+              </div>
+              ${s.ch ? `<div class="session-chapter">${s.ch}</div>` : ''}
+              ${s.detail ? `<div class="session-detail">${s.detail}</div>` : ''}
+              ${s.type && !isBreak ? `<div class="session-tags">
+                ${s.type.split(' + ').map(t => `<span class="session-tag" style="background:${s.color}12;color:${s.color};">${t}</span>`).join('')}
+                ${s.diff ? `<span class="session-tag" style="background:${diffMap[s.diff].bg};color:${diffMap[s.diff].color};">${s.diff}</span>` : ''}
+              </div>` : ''}
+            </div>
+            ${!isBreak ? `<button class="check-btn ${isDone ? 'done' : ''}" onclick="toggleDone(${s.id})">${isDone ? '✓' : ''}</button>` : ''}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  });
+  html += `<div class="action-row">
+    <button class="btn-primary" style="display:flex;align-items:center;justify-content:center;gap:6px;">▶ Start Next Session</button>
+    <button class="btn-secondary" style="display:flex;align-items:center;gap:4px;">✏️ Flex</button>
+  </div>
+  <p style="text-align:center;margin-top:8px;font-size:10px;color:var(--text-ter);">Tap "Flex" to reorder — Ved learns your time preferences</p>`;
+  el.innerHTML = html;
+  document.getElementById('doneCounter').textContent = `${doneSet.size}/${total} done`;
+}
+
+function toggleDone(id) {
+  doneSet.has(id) ? doneSet.delete(id) : doneSet.add(id);
+  renderDaily();
+}
+
+// ── Recalibration (Dynamic) ──
+function renderRecal() {
+  const subjects = [
+    { sub: 'Physics', emoji: '⚡', before: 35, after: 45, color: 'var(--physics)', reason: 'Score dropped 12%. Rotational Mechanics needs urgent focus.' },
+    { sub: 'Chemistry', emoji: '🧪', before: 35, after: 30, color: 'var(--chemistry)', reason: 'Holding steady. Chemical Bonding improved slightly.' },
+    { sub: 'Biology', emoji: '🧬', before: 30, after: 25, color: 'var(--biology)', reason: 'Strong performance. Reduced to make room for Physics.' },
+  ];
+  const priorities = [
+    { ch: 'Rotational Mechanics', sub: 'Physics', tag: '🔴 Critical', hrs: '+3h', hrsColor: 'var(--danger)' },
+    { ch: 'Optics', sub: 'Physics', tag: '🔴 Critical', hrs: '+2h', hrsColor: 'var(--danger)' },
+    { ch: 'Chemical Bonding', sub: 'Chemistry', tag: '🟡 Monitor', hrs: 'same', hrsColor: 'var(--text-ter)' },
+    { ch: 'Organic Reactions', sub: 'Chemistry', tag: '🟢 On track', hrs: '−1h', hrsColor: 'var(--success)' },
+  ];
+  let html = '<span class="section-title" style="margin-bottom:12px;">Subject Allocation Shift</span>';
+  subjects.forEach(s => {
+    html += `<div class="card" style="padding:14px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+        <span style="font-size:16px;">${s.emoji}</span>
+        <span style="font-size:14px;font-weight:700;color:var(--text);">${s.sub}</span>
+      </div>
+      <div class="shift-row" style="margin-bottom:12px;">
+        <div class="shift-col">
+          <div class="shift-label">Before</div>
+          <div class="progress-bar" style="height:8px;"><div class="fill" style="width:${s.before}%;background:${s.color};opacity:0.5;"></div></div>
+          <div class="shift-value" style="color:${s.color};opacity:0.6;">${s.before}%</div>
+        </div>
+        <span class="shift-arrow">→</span>
+        <div class="shift-col">
+          <div class="shift-label">After</div>
+          <div class="progress-bar" style="height:8px;"><div class="fill" style="width:${s.after}%;background:${s.color};"></div></div>
+          <div class="shift-value" style="color:${s.color};">${s.after}%</div>
+        </div>
+      </div>
+      <div class="ved-reason">
+        <div class="ved-avatar" style="width:20px;height:20px;"><span style="font-size:10px;">V</span></div>
+        <p>${s.reason}</p>
+      </div>
+    </div>`;
+  });
+  html += '<span class="section-title" style="margin-top:6px;">Priority Chapters</span>';
+  html += '<div class="card" style="padding:0;overflow:hidden;">';
+  priorities.forEach(p => {
+    html += `<div class="priority-item">
+      <div class="left"><div class="ch-name">${p.ch}</div><div class="ch-sub">${p.sub}</div></div>
+      <div class="right"><div class="tag">${p.tag}</div><div class="hrs" style="color:${p.hrsColor};">${p.hrs}</div></div>
+    </div>`;
+  });
+  html += '</div>';
+  html += `<div class="action-row" style="margin-top:20px;">
+    <button class="btn-primary" id="recalAccept" onclick="recalChoose('accept')" style="flex:1;">Accept Plan</button>
+    <button class="btn-secondary" id="recalModify" onclick="recalChoose('modify')" style="flex:1;">✏️ Modify</button>
+    <button class="btn-secondary" style="padding:13px 16px;">Keep</button>
+  </div>
+  <p style="text-align:center;margin-top:8px;font-size:10px;color:var(--text-ter);">Your choice trains Ved — modify to teach it your preferences</p>`;
+  document.getElementById('recalBody').innerHTML = html;
+}
+
+function recalChoose(choice) {
+  const a = document.getElementById('recalAccept');
+  const m = document.getElementById('recalModify');
+  if (choice === 'accept') {
+    a.style.background = 'var(--success)';
+    a.textContent = '✓ Accepted';
+    m.style.background = 'var(--bg)';
+    m.style.color = 'var(--text)';
+  } else {
+    m.style.background = 'var(--warning-light)';
+    m.style.color = 'var(--warning)';
+    a.style.background = 'var(--orange)';
+    a.textContent = 'Accept Plan';
+  }
+}
+
+// ── Insights (Dynamic) ──
+function renderInsights() {
+  const mocks = [
+    { label: 'Mock 1', scores: [33, 61, 86], total: 480 },
+    { label: 'Mock 2', scores: [36, 58, 88], total: 490 },
+    { label: 'Mock 3', scores: [40, 62, 85], total: 505 },
+    { label: 'Mock 4', scores: [33, 64, 87], total: 495 },
+  ];
+  const observations = [
+    { icon: '⚠️', text: 'Physics stagnated at ~33% for 4 mocks. Rotational Mechanics & Optics are root blockers.', bg: 'var(--danger-light)' },
+    { icon: '📈', text: 'Chemistry trending up +5%. Organic Reactions improving after extra focus weeks.', bg: 'var(--warning-light)' },
+    { icon: '✅', text: 'Biology strong at 86%+. Safe to reduce allocation by 5% this week.', bg: 'var(--success-light)' },
+    { icon: '🧠', text: 'You study Physics best 7–9 AM. Scheduling weakest subject in morning slot.', bg: 'var(--physics-light)' },
+  ];
+  let html = '<div class="card" style="padding:16px;margin-bottom:14px;">';
+  html += '<span style="font-size:13px;font-weight:700;color:var(--text);display:block;margin-bottom:12px;">Mock Score Trend</span>';
+  html += '<div class="mock-chart">';
+  mocks.forEach(m => {
+    html += `<div class="mock-bar-group">
+      <div class="mock-stacked">
+        <div class="mock-seg" style="height:${m.scores[0]}%;background:var(--physics);"></div>
+        <div class="mock-seg" style="height:${m.scores[1]}%;background:var(--chemistry);"></div>
+        <div class="mock-seg" style="height:${m.scores[2]}%;background:var(--biology);"></div>
+      </div>
+      <span class="mock-total">${m.total}</span>
+      <span class="mock-label">${m.label}</span>
+    </div>`;
+  });
+  html += '</div>';
+  html += '<div class="legend"><div class="legend-item"><div class="legend-dot" style="background:var(--physics);"></div>Physics</div><div class="legend-item"><div class="legend-dot" style="background:var(--chemistry);"></div>Chemistry</div><div class="legend-item"><div class="legend-dot" style="background:var(--biology);"></div>Biology</div></div>';
+  html += '</div>';
+  html += '<span class="section-title">Ved\'s Observations</span>';
+  observations.forEach(o => {
+    html += `<div class="obs-card" style="background:${o.bg};"><span class="icon">${o.icon}</span><p>${o.text}</p></div>`;
+  });
+  html += '<div class="card" style="padding:14px;margin-top:6px;">';
+  html += '<span style="font-size:13px;font-weight:700;color:var(--text);display:block;margin-bottom:12px;">Plan Adherence · This Week</span>';
+  html += '<div class="adherence-row">';
+  [
+    { label: 'Sessions', val: '14/18', pct: 78, color: 'var(--success)' },
+    { label: 'On-Time', val: '10/14', pct: 71, color: 'var(--warning)' },
+    { label: 'Physics Hrs', val: '12/16.8h', pct: 71, color: 'var(--physics)' },
+  ].forEach(s => {
+    html += `<div class="adherence-item">
+      <div class="value" style="color:${s.color};">${s.val}</div>
+      <div class="bar"><div class="fill" style="width:${s.pct}%;background:${s.color};"></div></div>
+      <div class="label-text">${s.label}</div>
+    </div>`;
+  });
+  html += '</div></div>';
+  document.getElementById('insightsBody').innerHTML = html;
+}
+
+// ── Parent (Dynamic) ──
+function renderParent() {
+  let html = '';
+  html += `<div class="card" style="overflow:hidden;margin-bottom:14px;">
+    <div class="wa-header">
+      <span style="font-size:16px;">💬</span>
+      <span class="title">WhatsApp Weekly Digest</span>
+      <span class="time">Mon 8 AM</span>
+    </div>
+    <div class="wa-body">
+      <p><strong>Ved Compass · Riya's Week 44</strong></p>
+      <p>📊 Mock Score: <strong>495/720</strong> (+15)</p>
+      <p>📅 Adherence: <strong>78%</strong> (14/18 sessions)</p>
+      <p>⚡ Focus: <strong>Physics 40%</strong></p>
+      <p>📈 Improving: <strong>Chemistry +5%</strong></p>
+      <p>⚠️ Needs Attention: <strong>Rotational Mechanics</strong></p>
+      <p style="font-size:11px;color:var(--text-sec);margin-top:8px;">Riya is following her plan consistently. Physics remains the priority — consider extra support this month.</p>
+    </div>
+  </div>`;
+  html += '<div class="stat-grid">';
+  [
+    { icon: '⏱️', val: '34h', label: 'Study Hours', sub: 'of 42h planned', color: 'var(--warning)' },
+    { icon: '📈', val: '+15', label: 'Mock Trend', sub: 'points this month', color: 'var(--success)' },
+    { icon: '⚡', val: 'Physics', label: 'Weakest Area', sub: 'Getting extra focus', color: 'var(--physics)' },
+    { icon: '🔥', val: '12 day', label: 'Study Streak', sub: 'Consistency score', color: 'var(--orange)' },
+  ].forEach(s => {
+    html += `<div class="card stat-card">
+      <span class="icon">${s.icon}</span>
+      <div class="value" style="color:${s.color};">${s.val}</div>
+      <div class="label-text">${s.label}</div>
+      <div class="sub-text">${s.sub}</div>
+    </div>`;
+  });
+  html += '</div>';
+  html += `<div class="card" style="padding:14px;background:var(--danger-light);border-color:rgba(239,68,68,0.12);margin-bottom:14px;">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+      <span style="font-size:14px;">🚩</span>
+      <span style="font-size:13px;font-weight:700;color:var(--danger);">Teacher Intervention Suggested</span>
+    </div>
+    <p style="font-size:12px;color:var(--text-sec);line-height:1.55;">Riya scored below 35% in Physics for 4 consecutive mocks. A 1-on-1 doubt session for Rotational Mechanics is recommended.</p>
+    <button style="margin-top:10px;padding:6px 14px;border-radius:10px;background:var(--danger);color:#fff;border:none;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;">Book Teacher Session →</button>
+  </div>`;
+  html += `<div class="card" style="padding:14px;">
+    <div style="font-size:11px;font-weight:700;color:var(--text-sec);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Delivery Settings</div>
+    <div class="delivery-row"><span class="text">📱 WhatsApp every Monday 8 AM</span><span class="status">✓ Active</span></div>
+    <div class="delivery-row"><span class="text">📧 Email digest every Friday</span><span class="status">✓ Active</span></div>
+  </div>`;
+  document.getElementById('parentBody').innerHTML = html;
+}
+
+// ── Init ──
+renderDaily();
+renderRecal();
+renderInsights();
+renderParent();
+</script>
+</body>
+</html>
